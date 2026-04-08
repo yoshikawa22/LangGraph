@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LangGraph</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- Navbar -->
+  <nav class="bg-black sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl font-bold text-emerald-400">LangGraph</span>
+      </div>
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="#accueil" class="hover:text-emerald-400 transition">Accueil</a>
+        <a href="#quest-ce" class="hover:text-emerald-400 transition">Qu’est-ce que c’est ?</a>
+        <a href="#fonctionnalites" class="hover:text-emerald-400 transition">Fonctionnalités</a>
+        <a href="#comment" class="hover:text-emerald-400 transition">Comment ça marche ?</a>
+        <a href="#exemple" class="hover:text-emerald-400 transition">Exemple</a>
+        <a href="#cas" class="hover:text-emerald-400 transition">Cas d’usage</a>
+        <a href="#tarifs" class="hover:text-emerald-400 transition">Tarifs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="accueil" class="hero-bg text-center py-32 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-6">
+      <h1 class="text-6xl font-bold mb-6">Construisez des agents <span class="text-white">stateful</span><br>qui ne cassent jamais</h1>
+      <p class="text-2xl mb-10 text-emerald-100">LangGraph – Le framework d’orchestration n°1 pour agents LLM en production (avril 2026)</p>
+      <a href="#quest-ce" class="inline-block bg-white text-black font-semibold px-10 py-4 rounded-full hover:bg-emerald-300 transition text-lg">Découvrir LangGraph →</a>
+    </div>
+  </section>
+
+  <!-- Qu’est-ce que LangGraph -->
+  <section id="quest-ce" class="py-20 bg-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Qu’est-ce que LangGraph ?</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-lg leading-relaxed">LangGraph est un framework open-source de basse-niveau pour construire des agents LLM stateful, multi-acteurs et résilients. Il transforme vos workflows en graphes contrôlables avec persistance, streaming et human-in-the-loop.</p>
+          <ul class="mt-8 space-y-4 text-lg">
+            <li class="flex items-start gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> 28,7k stars sur GitHub</li>
+            <li class="flex items-start gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> Utilisé par Klarna, Uber, J.P. Morgan</li>
+            <li class="flex items-start gap-3"><i class="fas fa-check text-emerald-400 mt-1"></i> Intégré à LangSmith pour la production</li>
+          </ul>
+        </div>
+        <div class="bg-zinc-800 p-8 rounded-3xl text-sm font-mono">
+          <p class="text-emerald-400 mb-2">Version actuelle :</p>
+          <p class="text-2xl font-bold">langgraph 1.1.6 • 3 avril 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonctionnalités -->
+  <section id="fonctionnalites" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Fonctionnalités clés</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-zinc-900 p-8 rounded-3xl">
+          <i class="fas fa-project-diagram text-4xl text-emerald-400 mb-6"></i>
+          <h3 class="text-2xl font-semibold mb-4">Graphes Statefull</h3>
+          <p>Nodes, edges, conditional routing, subgraphs et loops.</p>
+        </div>
+        <div class="bg-zinc-900 p-8 rounded-3xl">
+          <i class="fas fa-save text-4xl text-emerald-400 mb-6"></i>
+          <h3 class="text-2xl font-semibold mb-4">Checkpointing & Persistance</h3>
+          <p>Reprise après panne, multi-sessions, human-in-the-loop.</p>
+        </div>
+        <div class="bg-zinc-900 p-8 rounded-3xl">
+          <i class="fas fa-stream text-4xl text-emerald-400 mb-6"></i>
+          <h3 class="text-2xl font-semibold mb-4">Streaming + LangSmith</h3>
+          <p>Observabilité complète, debugging et déploiement cloud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section id="comment" class="py-20 bg-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Comment ça marche ?</h2>
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-2xl font-semibold mb-4">Graph API (classique)</h3>
+          <p class="text-lg">StateGraph → add_node → add_edge → compile()</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold mb-4">Functional API (2026)</h3>
+          <p class="text-lg">@entrypoint + @task → code plus lisible et moderne</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exemple de code -->
+  <section id="exemple" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Exemple : Agent Calculator ReAct</h2>
+      <pre class="bg-black p-8 rounded-3xl overflow-auto text-emerald-300 text-sm font-mono leading-relaxed"><code>from langgraph.graph import StateGraph, START, END
+# ... (code complet disponible dans la doc officielle)
+agent = agent_builder.compile()
+result = agent.invoke({"messages": [HumanMessage(content="Additionne 3 et 4")]})</code></pre>
+      <p class="text-center text-sm mt-4 text-zinc-400">Copiez-collez et testez en 2 minutes avec pip install langgraph</p>
+    </div>
+  </section>
+
+  <!-- Cas d’usage -->
+  <section id="cas" class="py-20 bg-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Cas d’usage</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>Chatbots multi-tours avec mémoire</div>
+        <div>Agents RAG avancés</div>
+        <div>Multi-agents collaboratifs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <section id="tarifs" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Tarification</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-zinc-900 p-10 rounded-3xl text-center">Librairie<br><span class="text-5xl font-bold">GRATUITE</span></div>
+        <div class="bg-emerald-400 text-black p-10 rounded-3xl text-center ring-4 ring-emerald-300">LangSmith Plus<br><span class="text-5xl font-bold">39 $</span><br>/utilisateur/mois</div>
+        <div class="bg-zinc-900 p-10 rounded-3xl text-center">Enterprise<br><span class="text-xl">Sur devis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-12 text-center text-sm">
+    <p>© 2026 • Infos officielles : <a href="https://docs.langchain.com/oss/python/langgraph/overview" class="text-emerald-400 hover:underline">docs.langchain.com</a> et <a href="https://github.com/langchain-ai/langgraph" class="text-emerald-400 hover:underline">GitHub</a></p>
+  </footer>
+</body>
+</html>
